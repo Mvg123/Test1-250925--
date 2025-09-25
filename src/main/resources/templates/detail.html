@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title th:text="${test1.title} + ' - 상세보기'">상세보기</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="container mt-5">
+
+<h2 class="d-flex justify-content-between align-items-center w-50">
+    <span th:text="${test1.title}">제목</span>
+    <small class="text-muted">조회수: <span th:text="${test1.viewCount}">0</span></small>
+</h2>
+
+<table class="table table-bordered w-50">
+    <tbody>
+    <tr>
+        <th>작성자</th>
+        <td th:text="${test1.writer}">작성자 이름</td>
+    </tr>
+    <tr>
+        <th>관람일</th>
+        <td th:text="${#temporals.format(test1.watchedDate, 'yyyy-MM-dd HH:mm')}">2023-01-01 12:00</td>
+    </tr>
+    <tr>
+        <th>평점</th>
+        <td>
+                <span th:each="i : ${#numbers.sequence(1, 5)}">
+                    <span th:if="${i <= test1.rating}" style="color: gold;">★</span>
+                    <span th:if="${i > test1.rating}" style="color: lightgray;">★</span>
+                </span>
+        </td>
+    </tr>
+    <tr>
+        <th>리뷰 내용</th>
+        <td th:text="${test1.reviewText}">리뷰 내용이 여기에 표시됩니다.</td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="mt-4">
+    <a th:href="@{/test1a/{id}/edit(id=${test1.id})}" class="btn btn-primary me-2">수정</a>
+    <form th:action="@{/test1a/{id}/delete(id=${test1.id})}" method="post" class="d-inline">
+        <button type="submit" class="btn btn-danger">삭제</button>
+    </form>
+    <a th:href="@{/test1a}" class="btn btn-secondary">목록</a>
+</div>
+
+</body>
+</html>

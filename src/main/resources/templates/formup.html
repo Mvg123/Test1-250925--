@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>리뷰 수정</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="container mt-5">
+
+<h2 class="mb-4">리뷰 수정</h2>
+
+<form th:action="@{/test1a/{id}/edit(id=${test1.id})}" method="post">
+
+    <!-- ID는 숨겨서 전송 -->
+    <input type="hidden" name="id" th:value="${test1.id}" />
+
+    <div class="mb-3">
+        <label for="title" class="form-label">제목</label>
+        <input type="text" class="form-control" id="title" name="title"
+               th:value="${test1.title}" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="writer" class="form-label">작성자</label>
+        <input type="text" class="form-control" id="writer" name="writer" th:value="${test1.writer}" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="watchedDate" class="form-label">관람일</label>
+        <input type="datetime-local" class="form-control" id="watchedDate" name="watchedDate"
+               th:value="${#temporals.format(test1.watchedDate, 'yyyy-MM-dd''T''HH:mm')}" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="rating" class="form-label">평점</label>
+        <select class="form-select" id="rating" name="rating" required>
+            <option th:each="i : ${#numbers.sequence(1, 5)}"
+                    th:value="${i}"
+                    th:text="${i + '점'}"
+                    th:selected="${i == test1.rating}">
+            </option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="reviewText" class="form-label">리뷰 내용</label>
+        <textarea class="form-control" id="reviewText" name="reviewText" rows="5" required
+                  th:text="${test1.reviewText}"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">수정 완료</button>
+    <a th:href="@{/test1a}" class="btn btn-secondary ms-2">취소</a>
+</form>
+
+</body>
+</html>

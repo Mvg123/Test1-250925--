@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>리뷰 작성</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="container mt-5">
+
+<h2 class="mb-4">리뷰 작성</h2>
+
+<form action="#" th:action="@{/test1a}" method="post">
+    <div class="mb-3">
+        <label for="title" class="form-label">제목</label>
+        <input type="text" class="form-control" id="title" name="title" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="writer" class="form-label">작성자</label>
+        <input type="text" class="form-control" id="writer" name="writer" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="watchedDate" class="form-label">관람일</label>
+        <!-- datetime-local 타입으로 날짜와 시간을 함께 입력 -->
+        <input type="datetime-local" class="form-control" id="watchedDate" name="watchedDate" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="rating" class="form-label">평점</label>
+        <select class="form-select" id="rating" name="rating" required>
+            <option value="" disabled selected>평점을 선택하세요</option>
+            <option value="1">1점</option>
+            <option value="2">2점</option>
+            <option value="3">3점</option>
+            <option value="4">4점</option>
+            <option value="5">5점</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="reviewText" class="form-label">리뷰 내용</label>
+        <textarea class="form-control" id="reviewText" name="reviewText" rows="5" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">작성 완료</button>
+    <a th:href="@{/test1a}" class="btn btn-secondary ms-2">취소</a>
+</form>
+
+</body>
+</html>
